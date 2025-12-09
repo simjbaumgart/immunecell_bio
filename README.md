@@ -18,6 +18,9 @@ We performed a resolution sweep and identified **Resolution 0.4** as optimal, yi
 ![Leiden Clusters](assets/umap_Melanoma_res_0.4.png)
 
 ### 2. Automated Cell Type Annotation
+> [!NOTE]
+> **Work in Progress**: Automated cell type annotation needs improvement to call clusters more granularly. Currently, we use a consensus approach.
+
 We used **CellTypist** (Immune_All_Low model) to annotate cell types. To ensure robust cluster definitions, we applied a **Majority Voting** strategy:
 *   Predicted cell type for every individual cell.
 *   Assigned the most frequent label to the entire Leiden cluster.
