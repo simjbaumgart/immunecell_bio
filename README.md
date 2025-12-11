@@ -31,10 +31,38 @@ We used **CellTypist** (Immune_All_Low model) to annotate cell types. To ensure 
 **Per-Cell Predictions (Raw):**
 ![Per Cell Predictions](assets/umap_Melanoma_celltypist_res_0.4_per_cell.png)
 
-### 3. Marker Genes
+### 3. LLM-Based Annotation (Gemini Experiment)
+
+We explored using Google's **Gemini** models to annotate clusters based on their top marker genes. We compared the performance of `gemini-1.5-flash` against the newer `gemini-3-pro-preview`.
+
+*   **Gemini 3 Pro** demonstrated superior biological reasoning, particularly for ambiguous or state-specific clusters.
+*   **Example Comparison (Cluster 1)**:
+    *   *Markers*: `SPP1`, `FABP4`, `AP1S1`
+    *   **Gemini 1.5 Flash**: Annotated as "Plastic Melanoma Cells".
+    *   **Gemini 3 Pro**: Correctly identified as **SPP1+ Tumor-Associated Macrophages (TAMs)**, aligning with the known role of *SPP1* and *FABP4* in macrophages.
+
+**Annotation Datasets**:
+*   [Gemini 3 Pro Annotations (CSV)](results/gemini_annotation_gemini_3_pro.csv)
+*   [Gemini 1.5 Flash Annotations (CSV)](results/gemini_annotation_1.5_flash.csv)
+
+### 4. Marker Genes
 We identified marker genes for each cluster using the Wilcoxon rank-sum test. The dotplot below shows the top 5 markers for the annotated clusters.
 
 ![Marker Genes](assets/dotplot__Melanoma_res_0.4_dotplot.png)
+
+### 5. DC-VERSE vs iDC2 Transcriptomic Analysis
+
+We investigated whether **Asgard's engineered iDC2s** transcriptomically resemble the tumor-associated **CD207+ Dendritic Cell** state identified in the DC-VERSE dataset (Mulder et al. 2025). This was critical to determine if the engineered cells might be prone to corruption by the tumor microenvironment.
+
+*   **Dataset:** Converted `Reference_mDC_Verse.rds` (Mulder et al.) to `.h5ad`, verifying recovery of all key signature genes (including *CD207* and *IRF4*).
+*   **Signatures:**
+    *   **iDC2:** Defined by Asgard/Pereira Lab (e.g., *IRF4*, *PRDM1*, *SPI1*).
+    *   **CD207+ DC:** Derived from the "CD207 DC" cluster markers in the DC-VERSE dataset.
+*   **Result**: The signatures showed a **Low Correlation (0.14)** across the dataset.
+
+**Conclusion:** Asgard's iDC2s are transcriptomically **DISTINCT** from the CD207+ DC state, supporting the hypothesis that they resist tumor-induced corruption.
+
+![iDC2 vs CD207 Signature UMAP](figures/umap_signatures.png)
 
 ## Repository Structure
 
